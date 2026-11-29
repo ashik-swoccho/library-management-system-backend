@@ -1,7 +1,7 @@
 import pg, { Pool } from "pg"
 import config from ".";
 
-const pool = new Pool({
+export const pool = new Pool({
     connectionString : config.DATABASE_URL
 })
 
@@ -15,6 +15,11 @@ email varchar(255) unique not null,
 password varchar(100) not null,
 role varchar(25) CHECK (role IN ('admin' , 'member')) DEFAULT 'member'
 );
+
+
+
+
+
 `
 
 
