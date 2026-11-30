@@ -18,9 +18,20 @@ role varchar(25) CHECK (role IN ('admin' , 'member')) DEFAULT 'member'
 
 
 
+create table if not exists books(
+id serial primary key,
+title varchar(100) not null,
+description varchar(255) not null,
+author varchar(144) not null ,
+isbn varchar(199) unique not null ,
+total_copies INT not null check (total_copies >=0),
+available_copies INT not null check (available_copies >=0),
 
+created_at TIMESTAMP Default current_timestamp
+)
 
 `
+
 
 
 export const initDB = async()=> {
